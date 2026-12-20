@@ -13,11 +13,13 @@ body{margin:0;font-family:'Noto Sans KR',system-ui,sans-serif;color:#1f2a44;back
 a{color:#1456a0}a:hover{color:#0d3a70}
 input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #e08a1e;outline-offset:2px}
 img{max-width:100%}
-.cnt{display:none}.ms{display:none}.nm{flex:none!important;width:260px}
+.cnt{display:none}.mpl{display:none}.ms{display:none}.nm{flex:none!important;width:260px}
 h2.top10{white-space:nowrap}
 footer [style*="flex:1 1 360px"]>div:nth-child(2){font-size:1.168em}
 body{word-break:keep-all;overflow-wrap:break-word;-webkit-text-size-adjust:100%}
 @media (max-width:640px){
+.mdl{display:none!important}.mpl{display:block!important}.mkn{white-space:nowrap;font-size:min(20px,4.1vw)!important}[style*="border-top:6px solid"]{padding:14px 12px!important}
+
 .mf{display:none}.ms{display:inline}
 
 .lg,.gbar{display:none!important}.cnt{display:block!important}.nm{flex:1 1 auto!important;width:auto!important}
@@ -89,7 +91,7 @@ class Component {
     const ranked=srt.map((x,i)=>{if(x.d*1000+x.s!==prev){rk=i+1;prev=x.d*1000+x.s;}return {x,rk};}).filter(o=>o.rk<=10);
     const mx=Math.max(...ranked.map(o=>tot(o.x)));
     const top=ranked.map(o=>({rank:o.rk,l:o.x.l,m:o.x.m,dl:o.x.d?String(o.x.d):'',sl:o.x.s?String(o.x.s):'',dw:(o.x.d/mx*100).toFixed(2)+'%',sw:(o.x.s/mx*100).toFixed(2)+'%',t:tot(o.x)}));
-    const makers=['화이자','모더나','아스트라제네카','기타'].map(n=>{const a=LOTS.filter(x=>x.m===n);return {name:n,c:MC[n],n:a.length,dn:a.filter(x=>x.d>0).length,sn:a.filter(x=>x.s>0).length};});
+    const makers=['화이자','모더나','아스트라제네카','기타'].map(n=>{const a=LOTS.filter(x=>x.m===n);return {name:n,c:MC[n],n:a.length,dn:a.filter(x=>x.d>0).length,sn:a.filter(x=>x.s>0).length,dc:a.reduce((t,x)=>t+x.d,0),sc:a.reduce((t,x)=>t+x.s,0)};});
     const pg=this.state.pg;
     const q=(this.state.q||'').trim().toLowerCase();
     const mk=this.state.mk;
@@ -169,7 +171,7 @@ ${(top).map(r=>`
 <h2 style="margin:0 0 16px;font-size:30px;font-weight:900">제조사별 로트 현황</h2>
 <div style="display:flex;flex-wrap:wrap;gap:16px">
 ${(makers).map(k=>`
-<div style="flex:1 1 230px;background:#fff;border-radius:12px;padding:20px 24px;border-top:6px solid ${k.c};box-shadow:0 2px 10px rgba(31,42,68,.08)"><div style="font-size:20px;font-weight:900">${k.name}</div><div style="font-size:16px;margin-top:8px">로트 <b>${k.n}개</b></div><div style="font-size:16px;margin-top:2px;color:#a4121a">사망 발생 로트번호 <b>${k.dn}개</b></div><div style="font-size:16px;margin-top:2px;color:#8a4a00">중증 발생 로트번호 <b>${k.sn}개</b></div></div>
+<div style="flex:1 1 230px;background:#fff;border-radius:12px;padding:20px 24px;border-top:6px solid ${k.c};box-shadow:0 2px 10px rgba(31,42,68,.08)"><div class="mkn" style="font-size:20px;font-weight:900">${k.name}</div><div style="font-size:16px;margin-top:8px">로트 <b>${k.n}개</b></div><div class="mdl" style="font-size:16px;margin-top:2px;color:#a4121a">사망 발생 로트번호 <b>${k.dn}개</b></div><div class="mdl" style="font-size:16px;margin-top:2px;color:#8a4a00">중증 발생 로트번호 <b>${k.sn}개</b></div><div class="mpl" style="font-size:16px;margin-top:2px;font-weight:700"><span style="color:#a4121a">사망 ${k.dc}건</span>, <span style="color:#8a4a00">중증 ${k.sc}건</span></div></div>
 `).join('')}
 </div>
 </section>
