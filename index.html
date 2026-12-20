@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>백신진실규명유족협의회 - 코로나19 백신 로트번호별 이상사례</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Noto Sans KR',system-ui,sans-serif;color:#1f2a44;background:#f5f6f9}
+a{color:#1456a0}a:hover{color:#0d3a70}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #e08a1e;outline-offset:2px}
+img{max-width:100%}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const LOTS=[{"l":"010H21A","m":"모더나","d":0,"s":4,"x":"중증: 위암 4기, 자궁암, 갑상선암, 급성심근경색, 부정맥"},{"l":"011H21B","m":"모더나","d":0,"s":2,"x":"중증: 갑상선암(2건)"},{"l":"012G21A","m":"모더나","d":0,"s":4,"x":"중증: 만성골수백혈병, 심근염, 위암, 류마티스관절염"},{"l":"035F21A","m":"모더나","d":0,"s":3,"x":"중증: 만성골수백혈병, 갑상선암, 유방암 26.06.10"},{"l":"042F21A","m":"모더나","d":1,"s":5,"x":"사망: 뇌내출혈, 백신부작용 소견 / 중증: 림프종, 급성림프구성백혈병, 자궁경부 제자리암, 전신홍반 루푸스, 미만성 대B세포 림프종"},{"l":"060E21A","m":"모더나","d":1,"s":4,"x":"사망: 백혈병 / 중증: 급성골수백혈병, 급성림프구성백혈병(2건), 갑상선암"},{"l":"078E21A","m":"모더나","d":0,"s":1,"x":"중증: 급성림프구성백혈병"},{"l":"078F21A","m":"모더나","d":0,"s":6,"x":"중증: 급성골수백혈병, 만성골수백혈병(2건), 갑상선암, 난소암, 갑상선암, 급성심근경색, 부정맥"},{"l":"086F21A","m":"모더나","d":0,"s":4,"x":"중증: 심근염, 갑상선암, 폐암, 류마티스관절염"},{"l":"087F21A","m":"모더나","d":0,"s":2,"x":"중증: 위암 4기, 위암"},{"l":"088F21A","m":"모더나","d":0,"s":2,"x":"중증: 림프종, 갑상선암, 난소암"},{"l":"089F21A","m":"모더나","d":1,"s":1,"x":"사망: 뇌내출혈, 백신부작용 소견 / 중증: 자궁경부 제자리암"},{"l":"207A21A","m":"기타","d":0,"s":1,"x":"중증: 혈소판증가증"},{"l":"2100653","m":"모더나","d":2,"s":2,"x":"사망: 코로나 폐렴, 급성백혈병 / 중증: 본태성혈소판증가증, 갑상선암"},{"l":"2100654","m":"모더나","d":0,"s":1,"x":"중증: 급성림프구성백혈병"},{"l":"2100679","m":"모더나","d":1,"s":0,"x":"사망: 뇌내출혈, 백신부작용 소견"},{"l":"2100681","m":"모더나","d":1,"s":3,"x":"사망: 급성백혈병 / 중증: 급성골수백혈병, 자궁경부 제자리암, 갑상선암"},{"l":"2100683","m":"모더나","d":0,"s":3,"x":"중증: 폐암, 전신홍반 루푸스, 급성심근경색, 부정맥"},{"l":"3004668","m":"모더나","d":0,"s":1,"x":"중증: 전신홍반 루푸스"},{"l":"3004673","m":"모더나","d":1,"s":2,"x":"사망: 폐색전증, 뇌경색 / 중증: 자궁암, 미만성 대B세포 림프종"},{"l":"3004736","m":"모더나","d":0,"s":3,"x":"중증: 만성골수백혈병, 폐암, 유방암 26.06.10"},{"l":"939914","m":"모더나","d":1,"s":0,"x":"사망: 24.10 담낭암 4기, 25.01.01뇌경색, 26.2 사망"},{"l":"939915","m":"모더나","d":0,"s":1,"x":"중증: 미만성 대B세포 림프종"},{"l":"ABX3115","m":"아스트라제네카","d":2,"s":3,"x":"사망: 뇌출혈, 심정지 / 중증: 자율신경실조증, 급성골수 백혈병, 본태성혈소판증가증"},{"l":"CTMAV507","m":"아스트라제네카","d":0,"s":1,"x":"중증: 협심증, 심근경색, 뇌졸중"},{"l":"CTMAV512","m":"아스트라제네카","d":0,"s":1,"x":"중증: 본태성혈소판증가증"},{"l":"CTMAV530","m":"아스트라제네카","d":0,"s":2,"x":"중증: 급성골수백혈병, CIDP, POEMS증후군, 다발골수종"},{"l":"CTMAV55","m":"아스트라제네카","d":1,"s":0,"x":"사망: 코로나 폐렴"},{"l":"CTMAV552","m":"아스트라제네카","d":0,"s":3,"x":"중증: 혈전, 진성적혈구증가증, 협심증, 심근경색, 뇌졸중"},{"l":"CTMAV553","m":"아스트라제네카","d":0,"s":1,"x":"중증: 본태성혈소판증가증"},{"l":"CTMAV554","m":"아스트라제네카","d":0,"s":1,"x":"중증: 적혈구증가증"},{"l":"CTMAV555","m":"아스트라제네카","d":1,"s":1,"x":"사망: 뇌출혈/뇌부종 / 중증: 만성골수단핵구성백혈병"},{"l":"CTMAV557","m":"아스트라제네카","d":0,"s":1,"x":"중증: 본태성 혈소판 증가증"},{"l":"CTMAV558","m":"아스트라제네카","d":1,"s":0,"x":"사망: 췌장암 사망"},{"l":"CTMAV559","m":"아스트라제네카","d":0,"s":1,"x":"중증: 급성림프구성백혈병"},{"l":"CTMAV561","m":"아스트라제네카","d":3,"s":0,"x":"사망: 모름, 폐색혈전증, 24.10 담낭암 4기, 25.01.01뇌경색, 26.2 사망"},{"l":"CTMAV564","m":"아스트라제네카","d":1,"s":0,"x":"사망: 급성백혈병"},{"l":"CTMAV565","m":"아스트라제네카","d":0,"s":1,"x":"중증: 본태성혈소판증가증"},{"l":"CTMAV57","m":"아스트라제네카","d":2,"s":0,"x":"사망: 코로나 폐렴, 패혈증 21. 11. 11 사망"},{"l":"CTMAV574","m":"아스트라제네카","d":1,"s":0,"x":"사망: 췌장암 사망"},{"l":"CTMAV575","m":"아스트라제네카","d":1,"s":0,"x":"사망: 급성백혈병"},{"l":"CTMAV577","m":"아스트라제네카","d":1,"s":0,"x":"사망: 24.10 담낭암 4기, 25.01.01뇌경색, 26.2 사망"},{"l":"CTMAV58","m":"아스트라제네카","d":1,"s":0,"x":"사망: 패혈증 21. 11. 11 사망"},{"l":"CTMAV581","m":"아스트라제네카","d":0,"s":1,"x":"중증: 본태성혈소판증가증"},{"l":"EW3344","m":"화이자","d":0,"s":8,"x":"중증: 급성골수백혈병, 본태성 혈소판 증가증, 본태성혈소판증가증, 갑상선암, 뇌수막염, 부정맥, 매니에르, 알러지, 만성골수백혈병, 호지킨 림프종"},{"l":"EX3617","m":"화이자","d":1,"s":0,"x":"사망: 심인성급사"},{"l":"EX6564","m":"화이자","d":0,"s":1,"x":"중증: 뇌출혈"},{"l":"EY4834","m":"화이자","d":1,"s":0,"x":"사망: 길랭바레증후군"},{"l":"FA4632","m":"화이자","d":0,"s":1,"x":"중증: 급성골수백혈병"},{"l":"FC1526","m":"화이자","d":0,"s":2,"x":"중증: 급성골수백혈병, 뇌출혈"},{"l":"FC5029","m":"화이자","d":2,"s":4,"x":"사망: 급성심근경색, 급성백혈병 / 중증: 광범위거대B세포 림프암, 림프암, 본태성혈소판증가증, 갑상선암"},{"l":"FC8889","m":"화이자","d":2,"s":5,"x":"사망: 혈관염에 의한 급성심장사, 급성백혈병 26년 봄 / 중증: 담낭염, 뇌경색, 다발성신경병증, 패혈성쇼크, 혈소판증가증, 골수섬유증, 흉선종, 부정맥, 갑상선암, 자가면역성 뇌염"},{"l":"FD4555","m":"화이자","d":0,"s":3,"x":"중증: 23년 림프이상, 25년 8월 복수 소포성 림프종, 유방암 삼중양성 2기, 자궁내막암"},{"l":"FE2083","m":"화이자","d":1,"s":3,"x":"사망: 급성백혈병 26년 봄 / 중증: 담낭염, 뇌경색, 다발성신경병증, 패혈성쇼크, 혈소판증가증, 골수섬유증, 흉선종, 호지킨 림프종 - 군접종"},{"l":"FE2090","m":"화이자","d":0,"s":3,"x":"중증: 급성골수백혈병, 부정맥, 전신염증반응증후군, 뇌전증, 아나필락시스 쇼크, 급성 십이지장궤양, 항인지질항체 증후군, 자가면역성 췌장염"},{"l":"FE3064","m":"화이자","d":1,"s":4,"x":"사망: 심근염 / 중증: 혈액암, 호지킨 림프종 - 군접종, 전신염증반응증후군, 뇌전증, 아나필락시스 쇼크, 급성 십이지장궤양, 항인지질항체 증후군, 자가면역성 췌장염, 난소암 3기"},{"l":"FE3430","m":"화이자","d":1,"s":8,"x":"사망: 뇌출혈 / 중증: 급성골수백혈병(2건), 골수섬유증, 골수섬유화증, 유방암(2건), 류마티스 관절염, 전립선암"},{"l":"FF4222","m":"화이자","d":2,"s":3,"x":"사망: 뇌내출혈/혈액암, 급성백혈병 / 중증: 혈소판증가증, 골수섬유증, 만성골수백혈병, CIDP, POEMS증후군, 다발골수종"},{"l":"FF8279","m":"화이자","d":0,"s":6,"x":"중증: 심통, 호흡곤란, 혈전증, 적혈구증가증, 만성 골수 백혈병, 갑상선암(2건), 자가면역 간염, 원발성 담도 간경변증"},{"l":"FG0050","m":"화이자","d":1,"s":8,"x":"사망: 뇌내출혈/혈액암 / 중증: 림프암, 적혈구증가증, 급성림프구성백혈병, 진성적혈구증가증, 만성골수단핵구성백혈병, 본태성 혈소판 증가증, 유방암, 유방암, 면역글로불린결핍증"},{"l":"FG1807","m":"화이자","d":2,"s":16,"x":"사망: 급성심근경색에 준한 심장질환, 심근경색 / 중증: 광범위거대B세포 림프암, 급성골수 백혈병, 급성골수백혈병(4건), 심통, 호흡곤란, 혈전증, 혈액암, 난소암 4기, 자궁경부암, 유방암, 만성 골수백혈병 C92.1, 뇌수막염, 자가면역 간염, 원발성 담도 간경변증, 면역글로불린G 서브클래스의 선택적 결핍, 소세포 자궁경부암, 신경내분비암종, 호지킨 림프종"},{"l":"FG2975","m":"화이자","d":0,"s":5,"x":"중증: 급성골수모구성백혈병, 골수섬유증, 피부근염, 혈전, 폐색전증, 폐동맥고혈압, 전립선암, 파킨슨병"},{"l":"FG3716","m":"화이자","d":1,"s":7,"x":"사망: 급성골수백혈병 / 중증: 진성적혈구증가증, 다발성경화증, 탈수초, 심근염, 미만성 정중부 신경교종 - 시한부, 심정지 2회, 심실세동, 유방암 삼중양성 2기, 전립선암"},{"l":"FG4421","m":"화이자","d":1,"s":8,"x":"사망: 뇌출혈 / 중증: 자율신경실조증, 본태성혈소판증가증, 급성림프구성백혈병, 23년 림프이상, 25년 8월 복수 소포성 림프종, 갑상선암, 왈덴스톰 거대감마 글로불린 혈증, 유방암 진단, 자율신경실조증, 희귀 혈액암"},{"l":"FG4422","m":"화이자","d":0,"s":1,"x":"중증: 췌장암, 붉음증"},{"l":"FG6270","m":"화이자","d":1,"s":8,"x":"사망: 심근경색 / 중증: 진성적혈구증가증, 혈소판증가증, 골수섬유증, 다발성경화증, 탈수초, 백혈구 감소증, 자율신경실조증, 허투양성유방암, 갑상선암, 유방암 진단, 자율신경실조증, 소세포 자궁경부암, 신경내분비암종"},{"l":"FG6431","m":"화이자","d":1,"s":6,"x":"사망: 급성심근경색 / 중증: 본태성혈소판증가증, 본태성 혈소판 증가증, 본태성혈소판증가증, 백혈구증가증, 갑상선암, 미만성 대B세포 림프종, 갑상선암, 유방암"},{"l":"FG7369","m":"화이자","d":0,"s":7,"x":"중증: 본태성혈소판증가증, 심낭염, 골수섬유화증, 척수공동증, 만성 골수백혈병 C92.1, 류마티스 관절염, 급성골수백혈병"},{"l":"FH0114","m":"화이자","d":0,"s":4,"x":"중증: 난소암 4기, 자궁경부암, 유방암, 갑상선암, 자궁내막암 상피내암/미만성거대B세포림프종"},{"l":"FH2528","m":"화이자","d":0,"s":4,"x":"중증: 급성골수백혈병, 부정맥, 매니에르, 알러지, 갑상선암, 유방암"},{"l":"FH4092","m":"화이자","d":1,"s":6,"x":"사망: 뇌출혈 / 중증: 급성골수백혈병, 급성림프모구백혈병, 혈소판증가증, 만성골수백혈병, 유방암, 갑상선암"},{"l":"FH4763","m":"화이자","d":0,"s":4,"x":"중증: 만성골수백혈병, 허투양성유방암, 미만성 대B세포 림프종, 갑상선암, 자궁내막암"},{"l":"FJ4421","m":"화이자","d":0,"s":1,"x":"중증: 갑상선암"},{"l":"FJ8041","m":"화이자","d":1,"s":15,"x":"사망: 뇌전증/자가면역뇌염 / 중증: 급성골수백혈병, 다리 마비, 급성림프모구백혈병, 적혈구증가증, 본태성혈소판증가증, 급성림프구성백혈병, 심낭염, 갑상선암(3건), 척수공동증, 본태성혈소판증가증, 백혈구증가증, 왈덴스톰 거대감마 글로불린 혈증, 자궁내막암 상피내암/미만성거대B세포림프종, 희귀 혈액암"},{"l":"FJ8372","m":"화이자","d":0,"s":3,"x":"중증: 췌장암, 붉음증, 면역글로불린G 서브클래스의 선택적 결핍, 유방암"},{"l":"FK0112","m":"화이자","d":0,"s":3,"x":"중증: 피부근염, 혈전, 폐색전증, 폐동맥고혈압, 갑상선암, 파킨슨병"},{"l":"FK0592","m":"화이자","d":2,"s":5,"x":"사망: 급성심장사, 급성 림프모구성 백혈병C91.0M, 약물에 의한 뼈의 무혈관성 괴사증 87.19 / 중증: 급성골수백혈병, 심정지 2회, 심실세동, 갑상선암, 심부정맥혈전증, 호지킨 림프종"},{"l":"FK0739","m":"화이자","d":2,"s":8,"x":"사망: 급성심장사, 뇌전증/자가면역뇌염 / 중증: 급성골수백혈병, 대장중첩, 악성B세포 림프종 혈액암, 적혈구증가증, 혈소판증가증, 만성 골수 백혈병, 유방암 3기, 미만성 정중부 신경교종 - 시한부, 심부정맥혈전증"},{"l":"FK6303","m":"화이자","d":0,"s":3,"x":"중증: 진성적혈구증가증, 류마티스관절염, 유방암 진단, 자율신경실조증"},{"l":"FK9413","m":"화이자","d":0,"s":4,"x":"중증: 급성골수백혈병, 대장중첩, 악성B세포 림프종 혈액암, 만성골수단핵구성백혈병, 유방암 3기"},{"l":"FL1940","m":"화이자","d":1,"s":2,"x":"사망: 뇌출혈 / 중증: CIDP, POEMS증후군, 다발골수종, 자궁암"},{"l":"FL4209","m":"화이자","d":0,"s":3,"x":"중증: 본태성혈소판증가증, 본태성 혈소판 증가증, 갑상선암"},{"l":"FL4574","m":"화이자","d":2,"s":2,"x":"사망: 급성 림프모구성 백혈병C91.0M, 약물에 의한 뼈의 무혈관성 괴사증 87.19, 췌장암 사망 / 중증: 췌장암, 붉음증, 유방암"},{"l":"FL7476","m":"화이자","d":0,"s":1,"x":"중증: 호지킨 림프종 - 군접종"},{"l":"FL7645","m":"화이자","d":0,"s":2,"x":"중증: 다리 마비, 본태성혈소판증가증"},{"l":"FM0430","m":"화이자","d":0,"s":1,"x":"중증: 급성골수백혈병"},{"l":"FM3092","m":"화이자","d":1,"s":2,"x":"사망: 뇌출혈 / 중증: 급성골수백혈병, 자궁암"},{"l":"FM9090","m":"화이자","d":0,"s":1,"x":"중증: 급성골수백혈병"},{"l":"FN0987","m":"화이자","d":0,"s":4,"x":"중증: 뇌출혈, 골수섬유화증, 본태성 혈소판 증가증, 난소암 3기"},{"l":"FN2717","m":"화이자","d":0,"s":12,"x":"중증: 급성골수백혈병, 급성림프모구백혈병, 본태성혈소판증가증, 만성 골수 백혈병, 부정맥, 자궁경부암, 유방암, 만성 골수백혈병 C92.1, 류마티스 관절염, 뇌수막염, 왈덴스톰 거대감마 글로불린 혈증, 면역글로불린G 서브클래스의 선택적 결핍, 희귀 혈액암"},{"l":"FN2727","m":"화이자","d":1,"s":4,"x":"사망: 뇌출혈 / 중증: 급성골수백혈병, 적혈구증가증, 갑상선암(2건)"},{"l":"FN2897","m":"화이자","d":0,"s":1,"x":"중증: 본태성혈소판증가증"},{"l":"FN5430","m":"화이자","d":0,"s":3,"x":"중증: 피부근염, 혈전, 폐색전증, 폐동맥고혈압, 허투양성유방암, 자궁내막암 상피내암/미만성거대B세포림프종"},{"l":"FT7280","m":"화이자","d":0,"s":1,"x":"중증: 위암 4기"},{"l":"FW3344","m":"화이자","d":1,"s":0,"x":"사망: 심근염"},{"l":"GE3044","m":"화이자","d":0,"s":1,"x":"중증: 허투양성유방암"},{"l":"GH9437","m":"화이자","d":1,"s":2,"x":"사망: 24.10 담낭암 4기, 25.01.01뇌경색, 26.2 사망 / 중증: 자궁내막암, 파킨슨병"},{"l":"ND0222001","m":"기타","d":0,"s":2,"x":"중증: 본태성혈소판증가증, 혈액암"}];
+
+const MK=['전체','화이자','모더나','아스트라제네카','기타'];
+const MC={'화이자':'#1456a0','모더나':'#b0302a','아스트라제네카':'#6b3fa0','기타':'#4a5560'};
+const NAV=[['home','홈'],['lots','로트별 이상반응'],['cases','피해사례'],['videos','진실논객'],['report','제보하기']];
+const STEPS=[
+{n:'1',t:'접수',d:'폼으로 제보가 들어오면 로트번호 형식과 중복 여부를 자동으로 검사합니다.'},
+{n:'2',t:'증빙 확인',d:'운영자가 진단서 등 증빙과 입력 내용이 맞는지 확인합니다.'},
+{n:'3',t:'검수 완료',d:'확인된 제보만 통계와 피해사례에 들어갑니다. 확인되지 않은 제보는 반영하지 않습니다.'},
+{n:'4',t:'공개 반영',d:'통계와 피해사례를 이 페이지에 게시합니다.'}];
+
+class Component {
+  constructor(p){this.state={q:'',mk:'전체',pg:'home',pn:1};}
+  renderVals(){
+    const tot=(x)=>x.d+x.s;
+    const srt=LOTS.slice().sort((a,b)=>tot(b)-tot(a)||(a.l<b.l?-1:1));
+    let rk=0,prev=-1;
+    const ranked=srt.map((x,i)=>{if(tot(x)!==prev){rk=i+1;prev=tot(x);}return {x,rk};}).filter(o=>o.rk<=10);
+    const mx=tot(ranked[0].x);
+    const top=ranked.map(o=>({rank:o.rk,l:o.x.l,m:o.x.m,dl:o.x.d?String(o.x.d):'',sl:o.x.s?String(o.x.s):'',dw:(o.x.d/mx*100).toFixed(2)+'%',sw:(o.x.s/mx*100).toFixed(2)+'%',t:tot(o.x)}));
+    const makers=['화이자','모더나','아스트라제네카','기타'].map(n=>{const a=LOTS.filter(x=>x.m===n);return {name:n,c:MC[n],n:a.length,dn:a.filter(x=>x.d>0).length,sn:a.filter(x=>x.s>0).length};});
+    const pg=this.state.pg;
+    const q=(this.state.q||'').trim().toLowerCase();
+    const mk=this.state.mk;
+    const f=LOTS.filter(x=>(mk==='전체'||x.m===mk)&&(!q||x.l.toLowerCase().includes(q)||x.x.toLowerCase().includes(q)));
+    f.sort((a,b)=>tot(b)-tot(a)||(a.l<b.l?-1:1));
+    const rows=f;
+    return {
+      caseCards:[{lot:'FG1807',dx:'(진단명)'},{lot:'FJ8041',dx:'(진단명)'},{lot:'FN2717',dx:'(진단명)'}],videoCards:[1,2,3,4,5,6].map(i=>({i,href:i===1?'https://www.youtube.com/live/TFZ4XeTvn-E?si=a0Hb9YW7L975ZTL7':'https://www.youtube.com/@sunj0005',thumb:i===1?'https://i.ytimg.com/vi/TFZ4XeTvn-E/hqdefault.jpg':''})),top,makers,steps:STEPS,q:this.state.q,rows,
+      countText:'전체 98개 로트 중 '+f.length+'개 · 사망·중증 건수 합계가 많은 순 · 아래 목록을 스크롤해서 전체를 볼 수 있습니다',
+      onQ:(e)=>this.setState({q:e.target.value,pn:1}),
+      show:{home:pg==='home'?'block':'none',lots:pg==='lots'?'block':'none',cases:pg==='cases'?'block':'none',report:pg==='report'?'block':'none',videos:pg==='videos'?'block':'none'},
+      nav:NAV.map(([k,t])=>({name:t,go:()=>{this.setState({pg:k});try{window.scrollTo(0,0)}catch(e){}},fg:pg===k?'#ffd666':'#fff',bd:pg===k?'#ffd666':'transparent'})),
+      goReport:()=>this.setState({pg:'report'}),goLots:()=>this.setState({pg:'lots'}),
+      pills:MK.map(n=>({name:n,pick:()=>this.setState({mk:n,pn:1}),bg:n===mk?'#1f2a44':'#fff',fg:n===mk?'#fff':'#1f2a44'}))
+    };
+  }
+}
+
+const escA=(v)=>String(v==null?'':v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+let H=[];const reg=(f)=>{H.push(f);return H.length-1;};
+const comp=new Component();
+comp.setState=function(o){Object.assign(this.state,o);render();};
+function render(){
+  H=[];
+  const ae=document.activeElement;
+  const keep=ae&&ae.tagName==='INPUT'?{pos:ae.selectionStart}:null;
+  const vals=comp.renderVals();
+  const {top,makers,rows,pills,nav,show,steps,caseCards,videoCards,countText,q,goReport,goLots,onQ}=vals;
+  document.getElementById('app').innerHTML=`
+
+<header style="background:#1f2a44;color:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;padding:18px 40px">
+<div style="font-size:24px;font-weight:900">백신진실규명유족협의회</div>
+<nav style="display:flex;flex-wrap:wrap;gap:8px 28px">
+${(nav).map(n=>`
+<button onclick="H[${reg(n.go)}](event)" style="font-family:inherit;background:none;border:none;cursor:pointer;font-size:17px;font-weight:700;padding:6px 2px;color:${n.fg};border-bottom:3px solid ${n.bd}">${n.name}</button>
+`).join('')}
+</nav>
+</header>
+<div style="display:${show.home}">
+<section style="background:#1f2a44;color:#fff;padding:48px 40px 64px">
+<div style="max-width:1120px;margin:0 auto">
+<h1 style="margin:0 0 16px;font-size:44px;line-height:1.25;font-weight:900">코로나19 백신 로트번호별 이상사례</h1>
+<p style="margin:0 0 28px;font-size:20px;line-height:1.6;max-width:760px;color:#dfe5f2">질병청이 제약사 영업비밀로 비공개하고 있는 로트번호별 이상사례를 피해자들의 제보를 통해 공개하고 있습니다.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<button onclick="H[${reg(goReport)}](event)" style="font-family:inherit;cursor:pointer;border:none;background:#e08a1e;color:#1f2a44;font-weight:900;font-size:19px;padding:14px 28px;border-radius:8px">제보하기</button>
+<button onclick="H[${reg(goLots)}](event)" style="font-family:inherit;cursor:pointer;background:transparent;color:#fff;font-weight:700;font-size:19px;padding:12px 26px;border-radius:8px;border:2px solid #fff">내 로트번호 찾기</button>
+</div>
+</div>
+</section>
+<section id="stats" style="max-width:1120px;margin:-36px auto 0;padding:0 40px">
+<div style="display:flex;flex-wrap:wrap;gap:16px">
+<div style="flex:1 1 220px;background:#fff;border-radius:12px;padding:22px 24px;box-shadow:0 2px 10px rgba(31,42,68,.12)"><div style="font-size:16px;color:#555">접종된 로트번호 200개 중 수집된 로트번호</div><div style="font-size:40px;font-weight:900">98<span style="font-size:20px">개</span></div></div>
+<div style="flex:1 1 220px;background:#fff;border-radius:12px;padding:22px 24px;box-shadow:0 2px 10px rgba(31,42,68,.12)"><div style="font-size:16px;color:#555">사망 발생 로트번호</div><div style="font-size:40px;font-weight:900;color:#c4161c">43<span style="font-size:20px">개</span></div></div>
+<div style="flex:1 1 220px;background:#fff;border-radius:12px;padding:22px 24px;box-shadow:0 2px 10px rgba(31,42,68,.12)"><div style="font-size:16px;color:#555">중증 발생 로트번호</div><div style="font-size:40px;font-weight:900;color:#8a4a00">84<span style="font-size:20px">개</span></div></div>
+<div style="flex:1 1 220px;background:#fff;border-radius:12px;padding:22px 24px;box-shadow:0 2px 10px rgba(31,42,68,.12)"><div style="font-size:16px;color:#555">전체 제보</div><div style="font-size:40px;font-weight:900">179<span style="font-size:20px">건</span></div></div>
+<div style="flex:1 1 220px;background:#fff;border-radius:12px;padding:22px 24px;box-shadow:0 2px 10px rgba(31,42,68,.12)"><div style="font-size:16px;color:#555">사망·중증 제보</div><div style="font-size:40px;font-weight:900;color:#c4161c">155<span style="font-size:20px">건</span></div></div>
+</div>
+</section>
+<section style="max-width:1120px;margin:0 auto;padding:56px 40px 0">
+<h2 style="margin:0 0 6px;font-size:30px;font-weight:900">부작용(사망·중증) 건수가 많은 로트번호 TOP 10</h2>
+<p style="margin:0 0 20px;font-size:17px;color:#555">백진협에서 수집한 98개 로트번호 중, 사망·중증 건수 합계 순</p>
+<div style="display:flex;gap:20px;font-size:16px;font-weight:700;margin-bottom:14px"><span><span style="display:inline-block;width:16px;height:16px;border-radius:4px;background:#c4161c;vertical-align:-2px;margin-right:6px"></span>사망</span><span><span style="display:inline-block;width:16px;height:16px;border-radius:4px;background:#e08a1e;vertical-align:-2px;margin-right:6px"></span>중증</span></div>
+<div style="background:#fff;border-radius:12px;padding:12px 24px;box-shadow:0 2px 10px rgba(31,42,68,.08)">
+${(top).map(r=>`
+<div style="display:flex;align-items:center;gap:14px;padding:9px 0;border-bottom:1px solid #eef0f4">
+<div style="flex:none;width:34px;height:34px;border-radius:50%;background:#1f2a44;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center">${r.rank}</div>
+<div style="flex:none;width:150px"><div style="font-size:20px;font-weight:900">${r.l}</div><div style="font-size:14px;color:#555">${r.m}</div></div>
+<div style="flex:1 1 200px;min-width:0;display:flex;height:34px;background:#f1f3f7;border-radius:6px;overflow:hidden"><div style="background:#c4161c;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;width:${r.dw}">${r.dl}</div><div style="background:#e08a1e;color:#1f2a44;font-weight:900;display:flex;align-items:center;justify-content:center;width:${r.sw}">${r.sl}</div></div>
+<div style="flex:none;width:64px;text-align:right;font-size:20px;font-weight:900">${r.t}건</div>
+</div>
+`).join('')}
+</div>
+</section>
+<section style="max-width:1120px;margin:0 auto;padding:56px 40px 0">
+<h2 style="margin:0 0 16px;font-size:30px;font-weight:900">제조사별 로트 현황</h2>
+<div style="display:flex;flex-wrap:wrap;gap:16px">
+${(makers).map(k=>`
+<div style="flex:1 1 230px;background:#fff;border-radius:12px;padding:20px 24px;border-top:6px solid ${k.c};box-shadow:0 2px 10px rgba(31,42,68,.08)"><div style="font-size:20px;font-weight:900">${k.name}</div><div style="font-size:16px;margin-top:8px">로트 <b>${k.n}개</b></div><div style="font-size:16px;margin-top:2px;color:#a4121a">사망 발생 로트번호 <b>${k.dn}개</b></div><div style="font-size:16px;margin-top:2px;color:#8a4a00">중증 발생 로트번호 <b>${k.sn}개</b></div></div>
+`).join('')}
+</div>
+</section>
+</div>
+<div style="display:${show.lots}">
+<section id="search" style="max-width:1120px;margin:0 auto;padding:56px 40px 0">
+<h2 style="margin:0 0 6px;font-size:30px;font-weight:900">로트번호별 이상반응 검색</h2>
+<p style="margin:0 0 16px;font-size:17px;color:#555">수집한 98개 로트번호 전체를 게시합니다. 로트번호나 진단명을 입력하면 걸러서 볼 수 있습니다.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px">
+<input type="text" aria-label="로트번호 또는 진단명 검색" placeholder="예: FG1807, 심근염" value="${escA(q)}" oninput="H[${reg(onQ)}](event)" style="flex:1 1 280px;min-width:0;font-size:18px;padding:12px 16px;border:2px solid #9aa4b8;border-radius:8px;font-family:inherit">
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+${(pills).map(p=>`
+<button onclick="H[${reg(p.pick)}](event)" style="font-family:inherit;font-size:16px;font-weight:700;padding:10px 16px;border-radius:999px;cursor:pointer;border:2px solid #1f2a44;background:${p.bg};color:${p.fg}">${p.name}</button>
+`).join('')}
+</div>
+</div>
+<div style="font-size:16px;color:#555;margin-bottom:10px">${countText}</div>
+<div tabindex="0" role="region" aria-label="로트번호별 이상반응 목록" style="background:#fff;border-radius:12px;box-shadow:0 2px 10px rgba(31,42,68,.08);overflow-y:auto;overflow-x:hidden;max-height:680px">
+${(rows).map(r=>`
+<div style="display:flex;flex-wrap:wrap;gap:6px 18px;padding:14px 20px;border-bottom:1px solid #eef0f4;align-items:baseline">
+<div style="flex:none;width:120px;font-size:19px;font-weight:900;color:#1456a0">${r.l}</div>
+<div style="flex:none;width:130px;font-size:15px;color:#555">${r.m}</div>
+<div style="flex:none;width:150px;font-size:16px;font-weight:700"><span style="color:#a4121a">사망 ${r.d}</span> · <span style="color:#8a4a00">중증 ${r.s}</span></div>
+<div style="flex:1 1 320px;min-width:0;font-size:15px;line-height:1.55">${r.x}</div>
+</div>
+`).join('')}
+</div>
+</section>
+</div>
+<div style="display:${show.cases}">
+<section id="cases" style="max-width:1120px;margin:0 auto;padding:56px 40px 0">
+<h2 style="margin:0 0 6px;font-size:30px;font-weight:900">피해사례</h2>
+<p style="margin:0 0 16px;font-size:17px;color:#555;line-height:1.6">검수를 마친 제보자의 글을 로트번호와 이상반응과 함께 게시합니다.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px">
+<span style="font-size:16px;font-weight:700;padding:10px 16px;border-radius:999px;border:2px solid #1f2a44;background:#1f2a44;color:#fff">전체</span>
+<span style="font-size:16px;font-weight:700;padding:10px 16px;border-radius:999px;border:2px solid #1f2a44;background:#fff;color:#1f2a44">사망</span>
+<span style="font-size:16px;font-weight:700;padding:10px 16px;border-radius:999px;border:2px solid #1f2a44;background:#fff;color:#1f2a44">중증</span>
+<span style="font-size:16px;font-weight:700;padding:10px 16px;border-radius:999px;border:2px solid #1f2a44;background:#fff;color:#1f2a44">로트번호로 모아보기</span>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:16px">
+${(caseCards).map(c=>`
+<div style="flex:1 1 320px;background:#fff;border-radius:12px;padding:22px 24px;box-shadow:0 2px 10px rgba(31,42,68,.08)">
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px"><span style="font-weight:900;color:#fff;background:#c4161c;border-radius:6px;padding:3px 10px;font-size:15px">사망 또는 중증</span><span style="font-size:15px;color:#555">검수완료</span></div>
+<div style="font-size:20px;font-weight:900;color:#1456a0">로트번호 ${c.lot}</div>
+<div style="font-size:16px;margin:4px 0 12px;font-weight:700">진단명 ${c.dx}</div>
+<div style="font-size:16px;line-height:1.7;color:#8a93a6;border-top:1px solid #eef0f4;padding-top:12px">제보자가 쓴 사례 내용이 이 자리에 표시됩니다.</div>
+</div>
+`).join('')}
+</div>
+</section>
+</div>
+<div style="display:${show.videos}">
+<section style="max-width:1120px;margin:0 auto;padding:56px 40px 0">
+<h2 style="margin:0 0 6px;font-size:30px;font-weight:900">진실논객</h2>
+<div style="height:14px"></div>
+<div style="display:flex;flex-wrap:wrap;gap:16px;margin-bottom:24px">
+${(videoCards).map(v=>`
+<a href="${v.href}" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;flex:1 1 320px;max-width:360px;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(31,42,68,.08)">
+<div style="aspect-ratio:16/9;background:#1f2a44;display:flex;align-items:center;justify-content:center;position:relative"><img src="${v.thumb}" alt="" onerror="this.style.display='none'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><svg style="position:relative" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#ffd666" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5l6 3.5-6 3.5z"/></svg></div>
+</a>
+`).join('')}
+</div>
+<a href="https://www.youtube.com/@sunj0005" style="display:inline-block;background:#c4161c;color:#fff;font-weight:900;font-size:18px;padding:14px 28px;border-radius:8px;text-decoration:none">유튜브 진실논객 채널로 가기</a>
+</section>
+</div>
+<div style="display:${show.report}">
+<section id="report" style="max-width:1120px;margin:0 auto;padding:56px 40px 0">
+<h2 style="margin:0 0 6px;font-size:30px;font-weight:900">제보하기</h2>
+<p style="margin:0 0 20px;font-size:17px;color:#555;line-height:1.6">제보는 구글폼으로 받습니다. 아래는 폼 예시 화면입니다.</p>
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+<div style="flex:1 1 520px;background:#fff;border-radius:12px;padding:28px 30px;box-shadow:0 2px 10px rgba(31,42,68,.08)"><h3 style="margin:0 0 12px;font-size:24px;font-weight:900">코로나19 백신 이상사례 제보</h3><p style="margin:0 0 20px;font-size:17px;line-height:1.7;color:#333">사망 또는 중증 이상반응만 받습니다. 경증·무증상은 접수하지 않습니다. 제보는 검수를 거친 뒤 통계에 반영됩니다.</p><a href="REPORT_URL" target="_blank" rel="noopener" style="display:inline-block;background:#673ab7;color:#fff;font-weight:900;font-size:19px;padding:14px 30px;border-radius:8px;text-decoration:none">제보하기</a><div style="margin-top:14px;font-size:14px;color:#666">공개 화면에는 로트번호, 이상반응, 사례 내용만 나옵니다.</div></div>
+<div style="flex:1 1 360px"><div style="background:#fff;border-radius:12px;padding:26px 28px;box-shadow:0 2px 10px rgba(31,42,68,.08)">
+<h3 style="margin:0 0 14px;font-size:22px;font-weight:900">제보가 공개되기까지</h3>
+<div style="display:flex;flex-direction:column;gap:14px">
+${(steps).map(s=>`
+<div style="display:flex;gap:14px;align-items:flex-start"><div style="flex:none;width:32px;height:32px;border-radius:50%;background:#e08a1e;color:#1f2a44;font-size:18px;font-weight:900;display:flex;align-items:center;justify-content:center">${s.n}</div><div><div style="font-weight:900;font-size:17px">${s.t}</div><div style="font-size:15px;line-height:1.55;color:#444">${s.d}</div></div></div>
+`).join('')}
+</div>
+</div>
+<div style="margin-top:24px"><h3 style="margin:0 0 12px;font-size:22px;font-weight:900">로트번호 확인 방법</h3><div style="margin-bottom:16px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(31,42,68,.1)"><div style="background:#a4121a;color:#fff;font-weight:900;font-size:19px;padding:12px 22px">사망자</div><div style="padding:22px"><div style="font-size:15px;color:#666;margin-bottom:10px">로트번호 확인</div><div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px"><span style="display:inline-block;background:#fff;border:2px solid #a4121a;color:#a4121a;font-weight:900;font-size:17px;padding:9px 14px;border-radius:999px">주소지 보건소</span><span style="font-weight:900;color:#666">또는</span><span style="display:inline-block;background:#fff;border:2px solid #a4121a;color:#a4121a;font-weight:900;font-size:17px;padding:9px 14px;border-radius:999px">접종 병원</span></div></div></div><div style="background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(31,42,68,.1)"><div style="background:#8a4a00;color:#fff;font-weight:900;font-size:19px;padding:12px 22px">중증자 본인</div><div style="padding:22px"><div style="font-size:15px;color:#666;margin-bottom:10px">로트번호 확인 방법</div><div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px"><span style="display:inline-block;background:#fff;border:2px solid #1f6f5c;color:#14513f;font-weight:900;font-size:17px;padding:9px 14px;border-radius:999px">예방접종도우미 웹사이트</span><span style="color:#1f6f5c;font-weight:900;font-size:22px">→</span><span style="display:inline-block;background:#fff;border:2px solid #1f6f5c;color:#14513f;font-weight:900;font-size:17px;padding:9px 14px;border-radius:999px">간편인증</span><span style="color:#1f6f5c;font-weight:900;font-size:22px">→</span><span style="display:inline-block;background:#fff;border:2px solid #1f6f5c;color:#14513f;font-weight:900;font-size:17px;padding:9px 14px;border-radius:999px">접종내역 확인</span></div></div><div style="padding:0 22px 22px"><img src="assets/lot-guide-a.png" alt="로트번호 확인 방법 1~4번" style="width:100%;display:block;border-radius:8px"><img src="assets/lot-guide-b.png" alt="로트번호 확인 방법 5~8번" style="width:100%;display:block;border-radius:8px;margin-top:12px"></div></div></div>
+
+</div>
+</section>
+</div>
+<footer id="support" style="background:#1f2a44;color:#fff;margin-top:64px;padding:36px 40px">
+<div style="max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;gap:20px 48px;align-items:flex-start">
+<div style="flex:1 1 300px"><div style="font-size:22px;font-weight:900;margin-bottom:8px">백신진실규명유족협의회</div></div>
+<div style="flex:1 1 360px;font-size:18px;line-height:1.8;font-weight:700"><div>유튜브 진실논객 : <a href="https://www.youtube.com/@sunj0005" style="color:#ffd666">https://www.youtube.com/@sunj0005</a></div><div style="color:#ffd666">후원 : 국민은행 594201-04-079838 백진협</div></div>
+</div>
+</footer>
+`;
+  if(keep){const i=document.querySelector('input[type=text]');if(i){i.focus();try{i.setSelectionRange(keep.pos,keep.pos)}catch(e){}}}
+}
+render();
+</script>
+</body>
+</html>
