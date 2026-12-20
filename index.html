@@ -26,17 +26,22 @@ h2{font-size:24px!important}
 h3{font-size:20px!important}
 #stats{padding-left:18px!important;padding-right:18px!important}
 a{overflow-wrap:anywhere}
+footer [style*="flex:1 1 360px"]{flex-basis:100%!important;font-size:min(14px,calc((100vw - 38px)/26.8))!important;line-height:1.7!important}
+footer [style*="flex:1 1 360px"] div{white-space:nowrap}
+footer a{overflow-wrap:normal!important}
 [style*="padding:9px 0;border-bottom"]{gap:8px!important;padding:6px 0!important}
 [style*="flex:none;width:34px;height:34px"]{width:26px!important;height:26px!important;font-size:13px}
 [style*="flex:none;width:150px"]{width:128px!important}
-.cnt{font-size:13px!important}
+.cnt{font-size:13px!important;margin-top:0!important}
 [style*="flex:none;width:150px"] div:first-child{font-size:16px!important}
 [style*="flex:none;width:64px"]{width:46px!important;font-size:15px!important}
-[style*="padding:9px 0;border-bottom"]{flex-wrap:wrap!important;row-gap:8px!important;padding:10px 0!important}
-[style*="flex:none;width:150px"]{order:1;flex:1 1 auto!important;width:auto!important}
-[style*="flex:none;width:64px"]{order:2;font-size:20px!important;width:auto!important}
-[style*="flex:1 1 200px;min-width:0"]{order:3;flex:0 0 100%!important;height:42px!important;font-size:19px!important;margin-top:2px}
-[style*="flex:1 1 200px;min-width:0"]>div:first-child{min-width:34px}
+[style*="padding:9px 0;border-bottom"]{flex-wrap:wrap!important;row-gap:4px!important;padding:7px 0!important}
+[style*="flex:none;width:150px"]{order:1;flex:1 1 0!important;min-width:0;width:auto!important;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px}
+[style*="flex:none;width:150px"]>div:first-child{width:100%}
+[style*="flex:none;width:150px"]>div:nth-child(2){font-size:13px!important}
+[style*="flex:none;width:64px"]{order:2;font-size:18px!important;width:auto!important;flex:none!important;white-space:nowrap}
+[style*="flex:1 1 200px;min-width:0"]{order:3;flex:0 0 100%!important;height:28px!important;font-size:15px!important;margin-top:0}
+[style*="flex:1 1 200px;min-width:0"]>div:first-child{min-width:26px}
 [style*="flex:1 1 200px;min-width:0"]>div:empty{min-width:0!important}
 #stats>div{gap:10px!important}
 #stats>div>div{flex:1 1 calc(50% - 10px)!important;box-sizing:border-box;min-width:0;padding:12px 14px!important}
@@ -93,6 +98,9 @@ class Component {
     };
   }
 }
+
+const escH=(t)=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const fmt=(x)=>String(x).split(' / ').map(seg=>{const m=seg.match(/^(사망|중증): ?([\s\S]*)$/);if(!m)return '<div>'+escH(seg)+'</div>';const c=m[1]==='사망'?'#c4161c':'#8a4a00';return '<div style="margin-top:3px"><b style="color:'+c+';font-weight:900;font-size:16px">'+m[1]+'</b> '+escH(m[2])+'</div>';}).join('');
 
 const escA=(v)=>String(v==null?'':v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 let H=[];const reg=(f)=>{H.push(f);return H.length-1;};
@@ -177,7 +185,7 @@ ${(rows).map(r=>`
 <div style="flex:none;width:120px;font-size:19px;font-weight:900;color:#1456a0">${r.l}</div>
 <div style="flex:none;width:130px;font-size:15px;color:#555">${r.m}</div>
 <div style="flex:none;width:150px;font-size:16px;font-weight:700"><span style="color:#a4121a">사망 ${r.d}</span> · <span style="color:#8a4a00">중증 ${r.s}</span></div>
-<div style="flex:1 1 320px;min-width:0;font-size:15px;line-height:1.55">${r.x}</div>
+<div style="flex:1 1 320px;min-width:0;font-size:15px;line-height:1.55">${fmt(r.x)}</div>
 </div>
 `).join('')}
 </div>
