@@ -35,7 +35,7 @@ a{overflow-wrap:anywhere}
 [style*="padding:9px 0;border-bottom"]{flex-wrap:wrap!important;row-gap:8px!important;padding:10px 0!important}
 [style*="flex:none;width:150px"]{order:1;flex:1 1 auto!important;width:auto!important}
 [style*="flex:none;width:64px"]{order:2;font-size:20px!important;width:auto!important}
-[style*="flex:1 1 200px;min-width:0"]{order:3;flex:0 0 100%!important;height:34px!important;font-size:16px!important;margin-top:2px}
+[style*="flex:1 1 200px;min-width:0"]{order:3;flex:0 0 100%!important;height:42px!important;font-size:19px!important;margin-top:2px}
 [style*="flex:1 1 200px;min-width:0"]>div:first-child{min-width:34px}
 [style*="flex:1 1 200px;min-width:0"]>div:empty{min-width:0!important}
 #stats>div{gap:10px!important}
@@ -70,21 +70,21 @@ class Component {
   constructor(p){this.state={q:'',mk:'전체',pg:'home',pn:1};}
   renderVals(){
     const tot=(x)=>x.d+x.s;
-    const srt=LOTS.slice().sort((a,b)=>tot(b)-tot(a)||(a.l<b.l?-1:1));
+    const srt=LOTS.slice().sort((a,b)=>(b.d-a.d)||(b.s-a.s)||(a.l<b.l?-1:1));
     let rk=0,prev=-1;
-    const ranked=srt.map((x,i)=>{if(tot(x)!==prev){rk=i+1;prev=tot(x);}return {x,rk};}).filter(o=>o.rk<=10);
-    const mx=tot(ranked[0].x);
+    const ranked=srt.map((x,i)=>{if(x.d*1000+x.s!==prev){rk=i+1;prev=x.d*1000+x.s;}return {x,rk};}).filter(o=>o.rk<=10);
+    const mx=Math.max(...ranked.map(o=>tot(o.x)));
     const top=ranked.map(o=>({rank:o.rk,l:o.x.l,m:o.x.m,dl:o.x.d?String(o.x.d):'',sl:o.x.s?String(o.x.s):'',dw:(o.x.d/mx*100).toFixed(2)+'%',sw:(o.x.s/mx*100).toFixed(2)+'%',t:tot(o.x)}));
     const makers=['화이자','모더나','아스트라제네카','기타'].map(n=>{const a=LOTS.filter(x=>x.m===n);return {name:n,c:MC[n],n:a.length,dn:a.filter(x=>x.d>0).length,sn:a.filter(x=>x.s>0).length};});
     const pg=this.state.pg;
     const q=(this.state.q||'').trim().toLowerCase();
     const mk=this.state.mk;
     const f=LOTS.filter(x=>(mk==='전체'||x.m===mk)&&(!q||x.l.toLowerCase().includes(q)||x.x.toLowerCase().includes(q)));
-    f.sort((a,b)=>tot(b)-tot(a)||(a.l<b.l?-1:1));
+    f.sort((a,b)=>(b.d-a.d)||(b.s-a.s)||(a.l<b.l?-1:1));
     const rows=f;
     return {
       caseCards:[{lot:'FG1807',dx:'(진단명)'},{lot:'FJ8041',dx:'(진단명)'},{lot:'FN2717',dx:'(진단명)'}],videoCards:['8fv0hUd2Vj8', 'MKKnExhrWdo', 'VWlE21Oqnuo', 'VEEP4HKlwIM', 'FxUDmc-CoCM', 'geqLYOEYp1g', '3gYZuxPJiVM', 'TFZ4XeTvn-E', '55EgSrOIsPI', '-65w565SRcY', '2UrFgeEy1nA', 'NHTPCHuhrM4', 'eHvqKvEvwtQ'].map(id=>({href:'https://www.youtube.com/watch?v='+id,thumb:'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'})),top,makers,steps:STEPS,q:this.state.q,rows,
-      countText:'전체 98개 로트 중 '+f.length+'개 · 사망·중증 건수 합계가 많은 순 · 아래 목록을 스크롤해서 전체를 볼 수 있습니다',
+      countText:'전체 98개 로트 중 '+f.length+'개 · 사망이 포함된 로트가 먼저, 사망 건수가 많은 순 · 아래 목록을 스크롤해서 전체를 볼 수 있습니다',
       onQ:(e)=>this.setState({q:e.target.value,pn:1}),
       show:{home:pg==='home'?'block':'none',lots:pg==='lots'?'block':'none',cases:pg==='cases'?'block':'none',report:pg==='report'?'block':'none',videos:pg==='videos'?'block':'none'},
       nav:NAV.map(([k,t])=>({name:t,go:()=>{this.setState({pg:k});try{window.scrollTo(0,0)}catch(e){}},fg:pg===k?'#ffd666':'#fff',bd:pg===k?'#ffd666':'transparent'})),
@@ -135,8 +135,8 @@ ${(nav).map(n=>`
 </div>
 </section>
 <section style="max-width:1120px;margin:0 auto;padding:56px 40px 0">
-<h2 style="margin:0 0 6px;font-size:30px;font-weight:900">부작용(사망·중증) 건수가 많은 로트번호 TOP 10</h2>
-<p style="margin:0 0 20px;font-size:17px;color:#555">백진협에서 수집한 98개 로트번호 중, 사망·중증 건수 합계 순</p>
+<h2 style="margin:0 0 6px;font-size:30px;font-weight:900">사망이 포함된 로트번호 TOP 10</h2>
+<p style="margin:0 0 20px;font-size:17px;color:#555">백진협에서 수집한 98개 로트번호 중, 사망이 포함된 로트가 우선이며 사망 건수가 많은 순</p>
 <div style="display:flex;gap:20px;font-size:16px;font-weight:700;margin-bottom:14px"><span><span style="display:inline-block;width:16px;height:16px;border-radius:4px;background:#c4161c;vertical-align:-2px;margin-right:6px"></span>사망</span><span><span style="display:inline-block;width:16px;height:16px;border-radius:4px;background:#e08a1e;vertical-align:-2px;margin-right:6px"></span>중증</span></div>
 <div style="background:#fff;border-radius:12px;padding:12px 24px;box-shadow:0 2px 10px rgba(31,42,68,.08)">
 ${(top).map(r=>`
