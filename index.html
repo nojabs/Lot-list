@@ -39,6 +39,7 @@ a{overflow-wrap:anywhere}
 [style*="flex:1 1 230px"] div{font-size:14px!important}
 [style*="padding:48px 40px 64px"]{padding:28px 18px 48px!important}
 h1{margin-bottom:10px!important}
+a[href*="youtube.com/watch"]{flex:1 1 calc(50% - 8px)!important;max-width:none!important;box-sizing:border-box;min-width:0}
 [style*="font-size:20px;line-height:1.6;max-width:760px"]{font-size:16px!important;margin-bottom:18px!important}
 }
 </style>
@@ -74,7 +75,7 @@ class Component {
     f.sort((a,b)=>tot(b)-tot(a)||(a.l<b.l?-1:1));
     const rows=f;
     return {
-      caseCards:[{lot:'FG1807',dx:'(진단명)'},{lot:'FJ8041',dx:'(진단명)'},{lot:'FN2717',dx:'(진단명)'}],videoCards:[1,2,3,4,5,6].map(i=>({i,href:i===1?'https://www.youtube.com/live/TFZ4XeTvn-E?si=a0Hb9YW7L975ZTL7':'https://www.youtube.com/@sunj0005',thumb:i===1?'https://i.ytimg.com/vi/TFZ4XeTvn-E/hqdefault.jpg':''})),top,makers,steps:STEPS,q:this.state.q,rows,
+      caseCards:[{lot:'FG1807',dx:'(진단명)'},{lot:'FJ8041',dx:'(진단명)'},{lot:'FN2717',dx:'(진단명)'}],videoCards:['8fv0hUd2Vj8', 'MKKnExhrWdo', 'VWlE21Oqnuo', 'VEEP4HKlwIM', 'FxUDmc-CoCM', 'geqLYOEYp1g', '3gYZuxPJiVM', 'TFZ4XeTvn-E', '55EgSrOIsPI', '-65w565SRcY', '2UrFgeEy1nA', 'NHTPCHuhrM4', 'eHvqKvEvwtQ'].map(id=>({href:'https://www.youtube.com/watch?v='+id,thumb:'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'})),top,makers,steps:STEPS,q:this.state.q,rows,
       countText:'전체 98개 로트 중 '+f.length+'개 · 사망·중증 건수 합계가 많은 순 · 아래 목록을 스크롤해서 전체를 볼 수 있습니다',
       onQ:(e)=>this.setState({q:e.target.value,pn:1}),
       show:{home:pg==='home'?'block':'none',lots:pg==='lots'?'block':'none',cases:pg==='cases'?'block':'none',report:pg==='report'?'block':'none',videos:pg==='videos'?'block':'none'},
