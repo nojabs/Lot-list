@@ -13,10 +13,13 @@ body{margin:0;font-family:'Noto Sans KR',system-ui,sans-serif;color:#1f2a44;back
 a{color:#1456a0}a:hover{color:#0d3a70}
 input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #e08a1e;outline-offset:2px}
 img{max-width:100%}
+.cnt{display:none}.nm{flex:none!important;width:260px}
 h2.top10{white-space:nowrap}
 footer [style*="flex:1 1 360px"]>div:nth-child(2){font-size:1.168em}
 body{word-break:keep-all;overflow-wrap:break-word;-webkit-text-size-adjust:100%}
 @media (max-width:640px){
+.lg,.gbar{display:none!important}.cnt{display:block!important}.nm{flex:1 1 auto!important;width:auto!important}
+
 header{padding:14px 18px!important}
 header>button{font-size:20px!important}
 nav{gap:4px 18px!important}
@@ -148,11 +151,13 @@ ${(nav).map(n=>`
 <section style="max-width:1120px;margin:0 auto;padding:56px 40px 0">
 <h2 class="top10" style="margin:0 0 6px;font-size:30px;font-weight:900">사망 포함 로트번호 TOP10</h2>
 <p style="margin:0 0 20px;font-size:17px;color:#555">백진협에서 수집한 98개 로트번호 중, 사망이 포함된 로트가 우선이며 사망 건수가 많은 순</p>
+<div class="lg" style="display:flex;gap:20px;font-size:16px;font-weight:700;margin-bottom:14px"><span><span style="display:inline-block;width:16px;height:16px;border-radius:4px;background:#c4161c;vertical-align:-2px;margin-right:6px"></span>사망</span><span><span style="display:inline-block;width:16px;height:16px;border-radius:4px;background:#e08a1e;vertical-align:-2px;margin-right:6px"></span>중증</span></div>
 <div style="background:#fff;border-radius:12px;padding:12px 24px;box-shadow:0 2px 10px rgba(31,42,68,.08)">
 ${(top).map(r=>`
 <div style="display:flex;align-items:center;gap:14px;padding:9px 0;border-bottom:1px solid #eef0f4">
 <div style="flex:none;width:34px;height:34px;border-radius:50%;background:#1f2a44;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center">${r.rank}</div>
-<div style="flex:1 1 auto;min-width:0"><div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><span style="font-size:20px;font-weight:900">${r.l}</span><span style="font-size:14px;color:#555">${r.m}</span></div><div class="cnt" style="font-size:17px;font-weight:900;margin-top:2px"><span style="color:#c4161c">사망 ${r.dl||0}</span> <span style="color:#8a4a00">중증 ${r.sl||0}</span></div></div>
+<div class="nm" style="flex:1 1 auto;min-width:0"><div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><span style="font-size:20px;font-weight:900">${r.l}</span><span style="font-size:14px;color:#555">${r.m}</span></div><div class="cnt" style="font-size:17px;font-weight:900;margin-top:2px"><span style="color:#c4161c">사망 ${r.dl||0}</span> <span style="color:#8a4a00">중증 ${r.sl||0}</span></div></div>
+<div class="gbar" style="flex:1 1 200px;min-width:0;display:flex;height:34px;background:#f1f3f7;border-radius:6px;overflow:hidden"><div style="background:#c4161c;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;width:${r.dw}">${r.dl}</div><div style="background:#e08a1e;color:#1f2a44;font-weight:900;display:flex;align-items:center;justify-content:center;width:${r.sw}">${r.sl}</div></div>
 <div style="flex:none;width:64px;text-align:right;font-size:20px;font-weight:900">${r.t}건</div>
 </div>
 `).join('')}
