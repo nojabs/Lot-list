@@ -13,6 +13,7 @@ body{margin:0;font-family:'Noto Sans KR',system-ui,sans-serif;color:#1f2a44;back
 a{color:#1456a0}a:hover{color:#0d3a70}
 input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #e08a1e;outline-offset:2px}
 img{max-width:100%}
+h2.top10{white-space:nowrap}
 footer [style*="flex:1 1 360px"]>div:nth-child(2){font-size:1.168em}
 body{word-break:keep-all;overflow-wrap:break-word;-webkit-text-size-adjust:100%}
 @media (max-width:640px){
@@ -145,13 +146,13 @@ ${(nav).map(n=>`
 </div>
 </section>
 <section style="max-width:1120px;margin:0 auto;padding:56px 40px 0">
-<h2 style="margin:0 0 6px;font-size:30px;font-weight:900">사망이 포함된 로트번호 TOP 10</h2>
+<h2 class="top10" style="margin:0 0 6px;font-size:30px;font-weight:900">사망 포함 로트번호 TOP10</h2>
 <p style="margin:0 0 20px;font-size:17px;color:#555">백진협에서 수집한 98개 로트번호 중, 사망이 포함된 로트가 우선이며 사망 건수가 많은 순</p>
 <div style="background:#fff;border-radius:12px;padding:12px 24px;box-shadow:0 2px 10px rgba(31,42,68,.08)">
 ${(top).map(r=>`
 <div style="display:flex;align-items:center;gap:14px;padding:9px 0;border-bottom:1px solid #eef0f4">
 <div style="flex:none;width:34px;height:34px;border-radius:50%;background:#1f2a44;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center">${r.rank}</div>
-<div style="flex:1 1 auto;min-width:0"><div style="font-size:20px;font-weight:900">${r.l}</div><div style="font-size:14px;color:#555">${r.m}</div><div class="cnt" style="font-size:17px;font-weight:900;margin-top:2px"><span style="color:#c4161c">사망 ${r.dl||0}</span> <span style="color:#8a4a00">중증 ${r.sl||0}</span></div></div>
+<div style="flex:1 1 auto;min-width:0"><div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><span style="font-size:20px;font-weight:900">${r.l}</span><span style="font-size:14px;color:#555">${r.m}</span></div><div class="cnt" style="font-size:17px;font-weight:900;margin-top:2px"><span style="color:#c4161c">사망 ${r.dl||0}</span> <span style="color:#8a4a00">중증 ${r.sl||0}</span></div></div>
 <div style="flex:none;width:64px;text-align:right;font-size:20px;font-weight:900">${r.t}건</div>
 </div>
 `).join('')}
@@ -251,7 +252,7 @@ ${(steps).map(s=>`
 <div style="flex:1 1 300px"><div style="font-size:22px;font-weight:900;margin-bottom:8px">백신진실규명유족협의회</div></div>
 <div style="flex:1 1 360px;font-size:18px;line-height:1.8;font-weight:700"><div>유튜브 : <a href="https://www.youtube.com/@sunj0005" style="color:#ffd666">https://www.youtube.com/@sunj0005</a></div><div style="color:#ffd666">후원 : 국민은행 594201-04-079838 백진협</div></div>
 </div>
-</footer>
+<div style="max-width:1120px;margin:14px auto 0;font-size:11px;color:#8a93a6">업데이트 12/20 16:57</div></footer>
 `;
   if(keep){const i=document.querySelector('input[type=text]');if(i){i.focus();try{i.setSelectionRange(keep.pos,keep.pos)}catch(e){}}}
 }
