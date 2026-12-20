@@ -26,7 +26,9 @@ h3{font-size:20px!important}
 a{overflow-wrap:anywhere}
 [style*="padding:9px 0;border-bottom"]{gap:8px!important;padding:6px 0!important}
 [style*="flex:none;width:34px;height:34px"]{width:26px!important;height:26px!important;font-size:13px}
-[style*="flex:none;width:150px"]{width:92px!important}
+[style*="flex:none;width:150px"]{width:128px!important}
+.cnt{font-size:13px!important}
+[style*="flex:1 1 200px;min-width:0"] div{font-size:0!important}
 [style*="flex:none;width:150px"] div:first-child{font-size:16px!important}
 [style*="flex:none;width:64px"]{width:46px!important;font-size:15px!important}
 [style*="flex:1 1 200px;min-width:0"]{height:26px!important;font-size:13px}
@@ -80,7 +82,7 @@ class Component {
       onQ:(e)=>this.setState({q:e.target.value,pn:1}),
       show:{home:pg==='home'?'block':'none',lots:pg==='lots'?'block':'none',cases:pg==='cases'?'block':'none',report:pg==='report'?'block':'none',videos:pg==='videos'?'block':'none'},
       nav:NAV.map(([k,t])=>({name:t,go:()=>{this.setState({pg:k});try{window.scrollTo(0,0)}catch(e){}},fg:pg===k?'#ffd666':'#fff',bd:pg===k?'#ffd666':'transparent'})),
-      goHome:()=>{this.setState({pg:'home'});try{window.scrollTo(0,0)}catch(e){}},goReport:()=>this.setState({pg:'report'}),goLots:()=>this.setState({pg:'lots'}),
+      goHome:()=>{this.setState({pg:'home'});try{window.scrollTo(0,0)}catch(e){}},soon:()=>alert('준비중입니다.'),goReport:()=>this.setState({pg:'report'}),goLots:()=>this.setState({pg:'lots'}),
       pills:MK.map(n=>({name:n,pick:()=>this.setState({mk:n,pn:1}),bg:n===mk?'#1f2a44':'#fff',fg:n===mk?'#fff':'#1f2a44'}))
     };
   }
@@ -95,7 +97,7 @@ function render(){
   const ae=document.activeElement;
   const keep=ae&&ae.tagName==='INPUT'?{pos:ae.selectionStart}:null;
   const vals=comp.renderVals();
-  const {top,makers,rows,pills,nav,show,steps,caseCards,videoCards,countText,q,goHome,goReport,goLots,onQ}=vals;
+  const {top,makers,rows,pills,nav,show,steps,caseCards,videoCards,countText,q,soon,goHome,goReport,goLots,onQ}=vals;
   document.getElementById('app').innerHTML=`
 
 <header style="background:#1f2a44;color:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;padding:18px 40px">
@@ -134,7 +136,7 @@ ${(nav).map(n=>`
 ${(top).map(r=>`
 <div style="display:flex;align-items:center;gap:14px;padding:9px 0;border-bottom:1px solid #eef0f4">
 <div style="flex:none;width:34px;height:34px;border-radius:50%;background:#1f2a44;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center">${r.rank}</div>
-<div style="flex:none;width:150px"><div style="font-size:20px;font-weight:900">${r.l}</div><div style="font-size:14px;color:#555">${r.m}</div></div>
+<div style="flex:none;width:150px"><div style="font-size:20px;font-weight:900">${r.l}</div><div style="font-size:14px;color:#555">${r.m}</div><div class="cnt" style="font-size:14px;font-weight:700;margin-top:2px"><span style="color:#c4161c">사망 ${r.dl||0}</span> <span style="color:#8a4a00">중증 ${r.sl||0}</span></div></div>
 <div style="flex:1 1 200px;min-width:0;display:flex;height:34px;background:#f1f3f7;border-radius:6px;overflow:hidden"><div style="background:#c4161c;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;width:${r.dw}">${r.dl}</div><div style="background:#e08a1e;color:#1f2a44;font-weight:900;display:flex;align-items:center;justify-content:center;width:${r.sw}">${r.sl}</div></div>
 <div style="flex:none;width:64px;text-align:right;font-size:20px;font-weight:900">${r.t}건</div>
 </div>
@@ -216,7 +218,7 @@ ${(videoCards).map(v=>`
 <h2 style="margin:0 0 6px;font-size:30px;font-weight:900">제보하기</h2>
 <p style="margin:0 0 20px;font-size:17px;color:#555;line-height:1.6">제보는 구글폼으로 받습니다. 아래는 폼 예시 화면입니다.</p>
 <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
-<div style="flex:1 1 520px;background:#fff;border-radius:12px;padding:28px 30px;box-shadow:0 2px 10px rgba(31,42,68,.08)"><h3 style="margin:0 0 12px;font-size:24px;font-weight:900">코로나19 백신 이상사례 제보</h3><p style="margin:0 0 20px;font-size:17px;line-height:1.7;color:#333">사망 또는 중증 이상반응만 받습니다. 경증·무증상은 접수하지 않습니다. 제보는 검수를 거친 뒤 통계에 반영됩니다.</p><a href="REPORT_URL" target="_blank" rel="noopener" style="display:inline-block;background:#673ab7;color:#fff;font-weight:900;font-size:19px;padding:14px 30px;border-radius:8px;text-decoration:none">제보하기</a><div style="margin-top:14px;font-size:14px;color:#666">공개 화면에는 로트번호, 이상반응, 사례 내용만 나옵니다.</div></div>
+<div style="flex:1 1 520px;background:#fff;border-radius:12px;padding:28px 30px;box-shadow:0 2px 10px rgba(31,42,68,.08)"><h3 style="margin:0 0 12px;font-size:24px;font-weight:900">코로나19 백신 이상사례 제보</h3><p style="margin:0 0 20px;font-size:17px;line-height:1.7;color:#333">사망 또는 중증 이상반응만 받습니다. 경증·무증상은 접수하지 않습니다. 제보는 검수를 거친 뒤 통계에 반영됩니다.</p><button onclick="H[${reg(soon)}](event)" style="font-family:inherit;cursor:pointer;border:none;display:inline-block;background:#673ab7;color:#fff;font-weight:900;font-size:19px;padding:14px 30px;border-radius:8px">제보하기</button><div style="margin-top:14px;font-size:14px;color:#666">공개 화면에는 로트번호, 이상반응, 사례 내용만 나옵니다.</div></div>
 <div style="flex:1 1 360px"><div style="background:#fff;border-radius:12px;padding:26px 28px;box-shadow:0 2px 10px rgba(31,42,68,.08)">
 <h3 style="margin:0 0 14px;font-size:22px;font-weight:900">제보가 공개되기까지</h3>
 <div style="display:flex;flex-direction:column;gap:14px">
