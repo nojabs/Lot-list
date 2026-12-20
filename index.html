@@ -11,6 +11,24 @@ body{margin:0;font-family:'Noto Sans KR',system-ui,sans-serif;color:#1f2a44;back
 a{color:#1456a0}a:hover{color:#0d3a70}
 input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #e08a1e;outline-offset:2px}
 img{max-width:100%}
+body{word-break:keep-all;overflow-wrap:break-word;-webkit-text-size-adjust:100%}
+@media (max-width:640px){
+header{padding:14px 18px!important}
+header>div{font-size:20px!important}
+nav{gap:4px 18px!important}
+nav button{font-size:15px!important}
+section{padding-left:18px!important;padding-right:18px!important}
+footer,footer>div{padding-left:18px!important;padding-right:18px!important}
+h1{font-size:30px!important}
+h2{font-size:24px!important}
+h3{font-size:20px!important}
+#stats{padding-left:18px!important;padding-right:18px!important}
+a{overflow-wrap:anywhere}
+[style*="padding:9px 0;border-bottom"]{flex-wrap:wrap!important;row-gap:6px!important}
+[style*="flex:none;width:150px"]{order:1;flex:1 1 auto!important;width:auto!important}
+[style*="flex:none;width:64px"]{order:2}
+[style*="flex:1 1 200px;min-width:0"]{order:3;flex:0 0 calc(100% - 48px)!important;margin-left:48px}
+}
 </style>
 </head>
 <body>
