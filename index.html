@@ -27,7 +27,7 @@ body{word-break:keep-all;overflow-wrap:break-word;-webkit-text-size-adjust:100%}
 header{padding:14px 18px!important}
 header>button{font-size:20px!important}
 nav{gap:4px 18px!important}
-nav button{font-size:15px!important}nav button:last-child{display:none!important}
+nav{flex-wrap:nowrap!important}nav button{font-size:min(15px,4vw)!important;white-space:nowrap}
 section{padding-left:18px!important;padding-right:18px!important}
 footer,footer>div{padding-left:18px!important;padding-right:18px!important}
 h1{font-size:30px!important}
@@ -75,7 +75,7 @@ const LOTS=[{"l":"010H21A","m":"모더나","d":0,"s":4,"x":"중증: 위암 4기,
 
 const MK=['전체','화이자','모더나','아스트라제네카','기타'];
 const MC={'화이자':'#1456a0','모더나':'#b0302a','아스트라제네카':'#6b3fa0','기타':'#4a5560'};
-const NAV=[['home','홈'],['lots','로트별 이상반응'],['cases','피해사례'],['videos','진실논객'],['report','제보하기']];
+const NAV=[['home','홈'],['lots','로트별 이상반응'],['videos','진실논객'],['report','제보하기']];
 const STEPS=[
 {n:'1',t:'접수',d:'폼으로 제보가 들어오면 로트번호 형식과 중복 여부를 자동으로 검사합니다.'},
 {n:'2',t:'증빙 확인',d:'운영자가 진단서 등 증빙과 입력 내용이 맞는지 확인합니다.'},
@@ -225,7 +225,7 @@ ${(caseCards).map(c=>`
 </div>
 <div style="display:${show.videos}">
 <section style="max-width:1120px;margin:0 auto;padding:56px 40px 0">
-<h2 style="margin:0 0 6px;font-size:30px;font-weight:900">진실논객</h2>
+<h2 style="margin:0 0 6px;font-size:30px;font-weight:900">진실논객(백진협 유튜브)</h2>
 <div style="height:14px"></div>
 <div style="display:flex;flex-wrap:wrap;gap:16px;margin-bottom:24px">
 ${(videoCards).map(v=>`
