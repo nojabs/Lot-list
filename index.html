@@ -14,7 +14,7 @@ img{max-width:100%}
 body{word-break:keep-all;overflow-wrap:break-word;-webkit-text-size-adjust:100%}
 @media (max-width:640px){
 header{padding:14px 18px!important}
-header>div{font-size:20px!important}
+header>button{font-size:20px!important}
 nav{gap:4px 18px!important}
 nav button{font-size:15px!important}
 section{padding-left:18px!important;padding-right:18px!important}
@@ -79,7 +79,7 @@ class Component {
       onQ:(e)=>this.setState({q:e.target.value,pn:1}),
       show:{home:pg==='home'?'block':'none',lots:pg==='lots'?'block':'none',cases:pg==='cases'?'block':'none',report:pg==='report'?'block':'none',videos:pg==='videos'?'block':'none'},
       nav:NAV.map(([k,t])=>({name:t,go:()=>{this.setState({pg:k});try{window.scrollTo(0,0)}catch(e){}},fg:pg===k?'#ffd666':'#fff',bd:pg===k?'#ffd666':'transparent'})),
-      goReport:()=>this.setState({pg:'report'}),goLots:()=>this.setState({pg:'lots'}),
+      goHome:()=>{this.setState({pg:'home'});try{window.scrollTo(0,0)}catch(e){}},goReport:()=>this.setState({pg:'report'}),goLots:()=>this.setState({pg:'lots'}),
       pills:MK.map(n=>({name:n,pick:()=>this.setState({mk:n,pn:1}),bg:n===mk?'#1f2a44':'#fff',fg:n===mk?'#fff':'#1f2a44'}))
     };
   }
@@ -94,11 +94,11 @@ function render(){
   const ae=document.activeElement;
   const keep=ae&&ae.tagName==='INPUT'?{pos:ae.selectionStart}:null;
   const vals=comp.renderVals();
-  const {top,makers,rows,pills,nav,show,steps,caseCards,videoCards,countText,q,goReport,goLots,onQ}=vals;
+  const {top,makers,rows,pills,nav,show,steps,caseCards,videoCards,countText,q,goHome,goReport,goLots,onQ}=vals;
   document.getElementById('app').innerHTML=`
 
 <header style="background:#1f2a44;color:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;padding:18px 40px">
-<div style="font-size:24px;font-weight:900">백신진실규명유족협의회</div>
+<button onclick="H[${reg(goHome)}](event)" aria-label="홈으로" style="font-family:inherit;background:none;border:none;color:#fff;cursor:pointer;font-size:24px;font-weight:900;padding:0;text-align:left">백신진실규명유족협의회</button>
 <nav style="display:flex;flex-wrap:wrap;gap:8px 28px">
 ${(nav).map(n=>`
 <button onclick="H[${reg(n.go)}](event)" style="font-family:inherit;background:none;border:none;cursor:pointer;font-size:17px;font-weight:700;padding:6px 2px;color:${n.fg};border-bottom:3px solid ${n.bd}">${n.name}</button>
