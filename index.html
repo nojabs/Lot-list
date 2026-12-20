@@ -111,7 +111,7 @@ class Component {
 }
 
 const escH=(t)=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-const fmt=(x)=>String(x).split(' / ').map(seg=>{const m=seg.match(/^(사망|중증): ?([\s\S]*)$/);if(!m)return '<div>'+escH(seg)+'</div>';const c=m[1]==='사망'?'#c4161c':'#8a4a00';return '<div style="margin-top:3px"><b style="color:'+c+';font-weight:900;font-size:16px">'+m[1]+'</b> '+escH(m[2])+'</div>';}).join('');
+const fmt=(x,d,s)=>String(x).split(' / ').map(seg=>{const m=seg.match(/^(사망|중증): ?([\s\S]*)$/);if(!m)return '<div>'+escH(seg)+'</div>';const c=m[1]==='사망'?'#c4161c':'#8a4a00';return '<div style="margin-top:3px"><b style="color:'+c+';font-weight:900;font-size:16px">'+m[1]+' '+(m[1]==='사망'?d:s)+'</b> '+escH(m[2])+'</div>';}).join('');
 
 const escA=(v)=>String(v==null?'':v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 let H=[];const reg=(f)=>{H.push(f);return H.length-1;};
@@ -194,8 +194,7 @@ ${(rows).map(r=>`
 <div style="display:flex;flex-wrap:wrap;gap:6px 18px;padding:14px 20px;border-bottom:1px solid #eef0f4;align-items:baseline">
 <div style="flex:none;width:120px;font-size:19px;font-weight:900;color:#1456a0">${r.l}</div>
 <div style="flex:none;width:130px;font-size:15px;color:#555">${r.m}</div>
-<div style="flex:none;width:150px;font-size:16px;font-weight:700"><span style="color:#a4121a">사망 ${r.d}</span> · <span style="color:#8a4a00">중증 ${r.s}</span></div>
-<div style="flex:1 1 320px;min-width:0;font-size:15px;line-height:1.55">${fmt(r.x)}</div>
+<div style="flex:1 1 320px;min-width:0;font-size:15px;line-height:1.55">${fmt(r.x,r.d,r.s)}</div>
 </div>
 `).join('')}
 </div>
