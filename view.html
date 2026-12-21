@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>연구논문 열람</title>
+<style>
+body{margin:0;background:#e9ecf2;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#1f2a44;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+header{position:sticky;top:0;z-index:5;background:#1f2a44;color:#fff;padding:12px 16px;display:flex;gap:14px;align-items:center}
+header a{flex:none;color:#ffd666;text-decoration:none;font-weight:800;font-size:15px}
+header div{font-size:15px;font-weight:800;line-height:1.35;min-width:0}
+main{max-width:900px;margin:0 auto;padding:12px 0 40px}
+.pg{margin:0 0 6px;background:#fff;position:relative}
+.pg canvas{display:block;width:100%;height:auto;pointer-events:none}
+#st{padding:24px;text-align:center;font-size:16px;color:#555}
+</style></head><body oncontextmenu="return false" ondragstart="return false">
+<header><a href="./">&larr; 홈</a><div id="t"></div></header><main id="m"><div id="st">불러오는 중…</div></main>
+<script src="pdfjs/pdf.min.js"></script>
+<script>
+var T=["화이자 백신 품목허가 후 이상사례 누적분석", "mRNA백신 반복 접종 후 비염증성 IgG4항체로 형질 전환", "코로나 백신 접종 후 3년 반 이상 지속되는 mRNA, 스파이크 단백질, 플라스미드 DNA", "코로나19 백신 접종후 만성질환과 관련된 면역학적 특징과 항원적 특징", "심근염 진단 후 10년 생존 결과", "코로나 백신 접종 후 암 증가", "호주 초과 사망의 원인은 코로나 백신", "코로나 19 mRNA 백신 접종이 중추신경계에 미치는 영향", "SARS-CoV-2 mRNA백신에 의한 단핵세포 유래 대식세포에서의 지속적인 후성 유전학적 기억", "코로나백신으로 구해진 생명수와 세계적 데이터의 불일치", "질병청이 공개한 화이자 구매계약서", "백신 접종 후 지연된 치명적 폐출혈 보고", "BioTech RNA기반 백신에는 SV40를 포함한 대량의 잔류 DNA가 포함됨", "딥러닝을 이용한 마우스 몸속 단일세포 수준의 나노캐리어 영상화", "COVID19 백신 접종 후 사망자 부검 검토 결과", "mRNA 백신 독성의 대체 매커니즘 주요 원인은 무엇인가", "코로나백신에서 55개의 미공개 화학원소 발견", "SARS-CoV-2 스파이크S2 서브유닛은 암세포에서 P21(WAF1), TRAIL 사멸수용체 DR5 및 MDM2 단백질의 P53 활성화를 억제합니다(SARS-CoV-2 스파이크는 p53 신호를 변경합니다)", "메틸슈도유리딘 암의 친구인가 적인가", "mRNA 백신은 리보솜 프레임시프트를 유발한다"];
+var n=parseInt(new URLSearchParams(location.search).get('n'),10);
+var st=document.getElementById('st'),m=document.getElementById('m');
+if(!T[n-1]){st.textContent='논문을 찾을 수 없습니다.'}
+else{
+document.getElementById('t').textContent=n+'. '+T[n-1];document.title=T[n-1];
+pdfjsLib.GlobalWorkerOptions.workerSrc='pdfjs/pdf.worker.min.js';
+var task=pdfjsLib.getDocument({url:'paper/paper'+n+'.pdf'});
+task.onProgress=function(p){if(p.total)st.textContent='불러오는 중… '+Math.round(p.loaded/p.total*100)+'%'};
+task.promise.then(function(pdf){
+  st.remove();
+  var done={};
+  function render(i,box){
+    if(done[i])return;done[i]=1;
+    pdf.getPage(i).then(function(pg){
+      var v0=pg.getViewport({scale:1});
+      var dpr=Math.min(window.devicePixelRatio||1,2);
+      var sc=Math.min(Math.max(m.clientWidth,300)/v0.width*dpr,3);
+      var v=pg.getViewport({scale:sc});
+      var c=document.createElement('canvas');c.width=v.width;c.height=v.height;
+      box.style.minHeight='0';box.innerHTML='';box.appendChild(c);
+      pg.render({canvasContext:c.getContext('2d'),viewport:v});
+    });
+  }
+  pdf.getPage(1).then(function(p1){
+    var v=p1.getViewport({scale:1});var ratio=v.height/v.width;
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){render(+e.target.dataset.i,e.target);io.unobserve(e.target)}})},{rootMargin:'1200px 0px'});
+    for(var i=1;i<=pdf.numPages;i++){
+      var d=document.createElement('div');d.className='pg';d.dataset.i=i;
+      d.style.minHeight=(Math.min(m.clientWidth,900)*ratio)+'px';
+      m.appendChild(d);io.observe(d);
+    }
+  });
+},function(){st.textContent='열 수 없습니다. 잠시 후 다시 시도해 주세요.'});
+}
+</script></body></html>
